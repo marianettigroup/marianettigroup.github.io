@@ -3675,9 +3675,11 @@ This structural support does not specify evaluation or exact comparison for
 these expressions, including branch selection for complex powers.</p><p>The Python reference binding represents ScalarFunction DCIs as
 <code>ScalarFunction(name, argument)</code> objects for structural conversion. Explicit
 real numerical conversion evaluates <code>"exponential"</code> using Python&rsquo;s
-<code>math.exp</code> on the evaluated argument. Complex exponential evaluation and
-exact comparison of scalar function applications are outside this binding&rsquo;s
-current support.
+<code>math.exp</code> on the evaluated argument. Explicit <code>complex()</code> conversion also
+accepts complex scalar expressions and uses Python&rsquo;s <code>cmath.exp</code> for complex
+arguments. Fractional powers with a complex base use Python&rsquo;s complex
+exponentiation. Exact comparison of scalar function applications is outside
+the binding&rsquo;s current support.
 Booleans MUST NOT be accepted as arithmetic operands merely because a language
 treats them as integers.</p><p>The portable scalar domains are mathematical integers, rational numbers with
 positive denominators, and finite IEEE-754 binary64 numbers. A binding SHOULD
