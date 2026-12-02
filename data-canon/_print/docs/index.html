@@ -1697,6 +1697,11 @@ operations use the normal DataCanon pipeline.</p><h2 id=convert-a-dci-back-to-te
 </span></span></code></pre></div><p>Choose another field delimiter when needed:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#204a87>echo</span> <span style=color:#4e9a06>&#39;[[&#34;red&#34;, 3], [&#34;blue&#34;, 5]]&#39;</span> <span style=color:#000;font-weight:700>|</span> dc-to-text - --delimiter ,
 </span></span></code></pre></div><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>red,3
 </span></span><span style=display:flex><span>blue,5
+</span></span></code></pre></div><p>Use <code>--unpack-fields</code> when a row contains a List that should contribute
+several columns. The List is unpacked one level deep, in place. Its items
+must be scalar. An empty List contributes zero columns.</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#204a87>echo</span> <span style=color:#4e9a06>&#39;[[&#34;run-a&#34;, [0.0, 0.1]], [&#34;run-b&#34;, [0.2, 0.3]]]&#39;</span> <span style=color:#000;font-weight:700>|</span> dc-to-text - --unpack-fields
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>run-a 0.0 0.1
+</span></span><span style=display:flex><span>run-b 0.2 0.3
 </span></span></code></pre></div><p>A root String is different from a List containing one String:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>&#34;hello&#34;       → hello       (no newline is invented)
 </span></span><span style=display:flex><span>[&#34;hello&#34;]     → hello\n     (one newline-terminated line)
 </span></span></code></pre></div><p>This distinction preserves empty documents, empty lines, and the presence or
@@ -1729,8 +1734,8 @@ its structure and should not be expected to reproduce its original spacing.</p><
 </span></span><span style=display:flex><span><span style=color:#204a87;font-weight:700>assert</span> <span style=color:#000>dci_to_text</span><span style=color:#000;font-weight:700>(</span><span style=color:#000>document</span><span style=color:#000;font-weight:700>)</span> <span style=color:#ce5c00;font-weight:700>==</span> <span style=color:#000>source</span>
 </span></span></code></pre></div><p><code>text_to_dci()</code> accepts the same conceptual controls as <code>dc-from-text</code>:
 <code>split_lines</code>, <code>split_fields</code>, <code>delimiter</code>, <code>shorthand</code>, <code>comments</code>, and
-<code>drop_blank_lines</code>. <code>dci_to_text()</code> accepts a field delimiter and applies the
-structural interpretation described above.</p></div><div class=td-content style=page-break-before:always><h1 id=pg-0274fd01394d93160f5e01b8af600e18>3 - Python API</h1><p>A DataCanon Type (DCT) defines its instances and their identity.
+<code>drop_blank_lines</code>. <code>dci_to_text()</code> accepts a field delimiter and
+<code>unpack_fields=True</code> for the row export described above.</p></div><div class=td-content style=page-break-before:always><h1 id=pg-0274fd01394d93160f5e01b8af600e18>3 - Python API</h1><p>A DataCanon Type (DCT) defines its instances and their identity.
 The Python reference implementation provides construction of DataCanon Instances
 (DCIs), conversion,
 Shorthand, canonical bytes, fingerprints, persistence, and additional
