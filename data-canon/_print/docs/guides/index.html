@@ -1284,7 +1284,32 @@ threshold:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f
 numbers, using modulus for complex values. It removes a nonempty numeric array
 when every element meets the threshold. Boolean and Null values are retained.
 By default, filtering applies to the current map. Use <code>--recursive</code> to also
-filter descendant maps.</p><h2 id=select-or-slice-a-list-tuple-or-array>Select or slice a List, Tuple, or Array</h2><p><code>--index SELECTOR [SELECTOR ...]</code> applies integers or slices successively.
+filter descendant maps.</p><h2 id=run-a-pipeline-across-a-directory-tree>Run a pipeline across a directory tree</h2><p><code>dc-file-hive</code> finds directories under <code>--root</code> (the current directory by
+default) that contain the file named by <code>--path-identifier</code>. The identifier
+alone lists the matching directories without reading the file. If the identifier
+has a recognized DataCanon extension, a bare <code>dc</code> collects the entire file as a
+DCI. Add a per-file operation to transform that DCI:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>dc-file-hive --path-identifier results.dcs dc
+</span></span><span style=display:flex><span>dc-file-hive --path-identifier results.dcs dc --get status
+</span></span></code></pre></div><p>When a different file identifies the directories, specify the target
+relative to each matched directory:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>dc-file-hive --root runs --path-identifier <span style=color:#204a87;font-weight:700>done</span> --target results.dcs <span style=color:#4e9a06>\
+</span></span></span><span style=display:flex><span>  dc --get status --dump statuses.dcb
+</span></span></code></pre></div><p>The output is a List of directory entries. Each entry records its relative
+<code>source</code> and, when requested, its target DCI or pipeline result under
+<code>result</code>. Supply <code>--target</code> by itself to collect the whole target DCI.
+Use <code>--show-manifest</code> for the full hive Mapping, with <code>manifest</code> and
+<code>entries</code>. The manifest records the extraction request, including the
+target and pipeline. A terminal <code>render</code> or <code>--dump</code> applies once to the
+selected output. Either directive can follow <code>dc</code> without requesting a target.</p><p>Use <code>--error-policy collect</code> to record target failures under <code>errors.target</code>
+and continue with the remaining directories. The default stops at the first
+extraction error. Use <code>--matches</code> for regular-expression requests.</p><p><code>--files</code> accepts one or more filenames, a List of filenames, or a Mapping
+of named file requests. <code>--file-storage</code> sets the default for those requests.
+It defaults to <code>reference</code>. An explicit per-file setting takes precedence.</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>dc-file-hive --path-identifier <span style=color:#204a87;font-weight:700>done</span> --files input.dcs notes.txt <span style=color:#4e9a06>\
+</span></span></span><span style=display:flex><span>  --file-storage inline
+</span></span></code></pre></div><p>Use a Mapping to rename files in the output or override their storage. For
+example, <code>--files '{"input": {"path": "input.dcs", "storage": "inline"}}'</code>
+stores that file&rsquo;s bytes under <code>input</code>. Archive requests require
+<code>--show-manifest</code>, since the full hive holds archived file contents in
+<code>payloads</code>.</p><h2 id=select-or-slice-a-list-tuple-or-array>Select or slice a List, Tuple, or Array</h2><p><code>--index SELECTOR [SELECTOR ...]</code> applies integers or slices successively.
 Integer indices are zero-based and accept negative values from the end:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#204a87>echo</span> <span style=color:#4e9a06>&#39;[(1, 2), (3, 4)]&#39;</span> <span style=color:#000;font-weight:700>|</span> dc - --index <span style=color:#0000cf;font-weight:700>0</span>
 </span></span><span style=display:flex><span><span style=color:#204a87>echo</span> <span style=color:#4e9a06>&#39;[(1, 2), (3, 4)]&#39;</span> <span style=color:#000;font-weight:700>|</span> dc - --index<span style=color:#ce5c00;font-weight:700>=</span>-1
 </span></span><span style=display:flex><span><span style=color:#204a87>echo</span> <span style=color:#4e9a06>&#39;[(1, 2), (3, 4)]&#39;</span> <span style=color:#000;font-weight:700>|</span> dc - --index <span style=color:#0000cf;font-weight:700>1</span> <span style=color:#0000cf;font-weight:700>0</span>
