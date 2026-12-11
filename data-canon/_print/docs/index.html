@@ -1487,9 +1487,14 @@ relative to each matched directory:</p><div class=highlight><pre tabindex=0 styl
 Use <code>--show-manifest</code> for the full hive Mapping, with <code>manifest</code> and
 <code>entries</code>. The manifest records the extraction request, including the
 target and pipeline. A terminal <code>render</code> or <code>--dump</code> applies once to the
-selected output. Either directive can follow <code>dc</code> without requesting a target.</p><p>Use <code>--error-policy collect</code> to record target failures under <code>errors.target</code>
-and continue with the remaining directories. The default stops at the first
-extraction error. Use <code>--matches</code> for regular-expression requests.</p><p><code>--files</code> accepts one or more filenames, a List of filenames, or a Mapping
+selected output. Either directive can follow <code>dc</code> without requesting a target.</p><p>The default error policy, <code>raise</code>, stops at the first extraction failure.
+Use <code>--error-policy collect</code> to continue and record failures under <code>errors</code>.
+Use <code>--error-policy ignore</code> to omit failed values and keep the directory
+entry and any successful results. Invalid requests still raise errors.</p><p>Use <code>--match FILE PATTERN</code> for a quick regular-expression search in each
+directory. It stores the last match under <code>matches.match</code> as text. A single
+capture group selects the text to keep:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>dc-file-hive --path-identifier run.log --match run.log <span style=color:#4e9a06>&#39;status=(\S+)&#39;</span>
+</span></span></code></pre></div><p>Use <code>--matches</code> for named requests, multiple patterns, or conversion of the
+matched text to a DCI.</p><p><code>--files</code> accepts one or more filenames, a List of filenames, or a Mapping
 of named file requests. <code>--file-storage</code> sets the default for those requests.
 It defaults to <code>reference</code>. An explicit per-file setting takes precedence.</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>dc-file-hive --path-identifier <span style=color:#204a87;font-weight:700>done</span> --files input.dcs notes.txt <span style=color:#4e9a06>\
 </span></span></span><span style=display:flex><span>  --file-storage inline
